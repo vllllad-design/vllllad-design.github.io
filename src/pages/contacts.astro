@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Контакты — Влад, веб-дизайн">
+  <section>
+    <div class="wrap box">
+      <h1>Давайте сделаем ваш сайт</h1>
+      <p class="muted">Напишите пару слов о проекте — отвечу в течение дня и предложу решение и смету.</p>
+      <div class="links">
+        <a class="btn" href="https://t.me/your_username">Написать в Telegram</a>
+        <a class="ghost" href="https://github.com/vllllad-design">GitHub</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .box { text-align:center; padding-top:60px; padding-bottom:60px; }
+  h1 { font-size:clamp(32px,5vw,56px); margin-bottom:18px; }
+  .links { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:34px; }
+  .ghost { padding:14px 26px; border-radius:999px; border:1px solid var(--line); font-weight:600; }
+  .ghost:hover { border-color:var(--ink); }
+</style>

@@ -1,0 +1,55 @@
+---
+const { title = 'Влад — веб-дизайн', description = 'Дизайн и разработка сайтов для малого бизнеса под ключ.' } = Astro.props;
+const nav = [
+  { href: '/', label: 'Работы' },
+  { href: '/services/', label: 'Услуги' },
+  { href: '/contacts/', label: 'Контакты' },
+];
+const path = Astro.url.pathname;
+---
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="/">vllllad<span>.design</span></a>
+      <nav>
+        {nav.map((n) => <a href={n.href} class={path === n.href ? 'on' : ''}>{n.label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer><div class="wrap">© 2026 Влад · дизайн и разработка сайтов</div></footer>
+</body>
+</html>
+
+<style is:global>
+  :root { --bg:#0f0f12; --card:#18181d; --ink:#f2f0eb; --muted:#9a978f; --accent:#d4ff3a; --line:#2a2a31; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  h1,h2,h3,.logo { font-family:Unbounded,sans-serif; line-height:1.1; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+  header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(15,15,18,.85); backdrop-filter:blur(8px); z-index:5; }
+  .bar { display:flex; justify-content:space-between; align-items:center; height:68px; }
+  .logo { font-size:18px; font-weight:700; }
+  .logo span { color:var(--accent); }
+  nav { display:flex; gap:26px; font-weight:500; }
+  nav a { color:var(--muted); transition:color .2s; }
+  nav a:hover, nav a.on { color:var(--ink); }
+  main { min-height:70vh; }
+  section { padding:80px 0; }
+  .btn { display:inline-block; padding:14px 26px; border-radius:999px; background:var(--accent); color:#111; font-weight:600; transition:transform .2s; }
+  .btn:hover { transform:translateY(-2px); }
+  .muted { color:var(--muted); }
+  footer { border-top:1px solid var(--line); padding:32px 0; color:var(--muted); font-size:14px; }
+  @media (max-width:600px) { nav { gap:16px; font-size:14px; } .logo span { display:none; } }
+</style>

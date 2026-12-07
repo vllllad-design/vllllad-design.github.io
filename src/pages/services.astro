@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+const services = [
+  ['Лендинг под ключ', 'Структура, дизайн, адаптивная вёрстка, форма заявок, запуск на домене.', '5–7 дней', 'от 15 000 ₽'],
+  ['Многостраничный сайт', 'Сайт компании или специалиста: 3–7 страниц, единый стиль, SEO-основа.', '10–14 дней', 'от 30 000 ₽'],
+  ['Дизайн в Figma', 'Макет для десктопа и телефона, готовый к передаче разработчику.', '3–5 дней', 'от 8 000 ₽'],
+];
+const steps = ['Бриф и созвон', 'Структура и прототип', 'Дизайн и правки', 'Вёрстка', 'Запуск и передача'];
+---
+<Base title="Услуги — Влад, веб-дизайн">
+  <section>
+    <div class="wrap">
+      <h1>Услуги</h1>
+      <div class="list">
+        {services.map(([t, d, time, price]) => (
+          <div class="row">
+            <div><h3>{t}</h3><p class="muted">{d}</p></div>
+            <div class="meta"><span class="muted">{time}</span><b>{price}</b></div>
+          </div>
+        ))}
+      </div>
+      <h2>Как я работаю</h2>
+      <ol class="steps">{steps.map((s) => <li>{s}</li>)}</ol>
+      <p class="muted note">Предоплата 50%. Две итерации правок входят в стоимость. Доступы к сайту передаются после полной оплаты.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 { font-size:clamp(34px,5vw,56px); margin-bottom:40px; }
+  h2 { font-size:28px; margin:70px 0 28px; }
+  .row { display:flex; justify-content:space-between; gap:24px; padding:28px 0; border-bottom:1px solid var(--line); }
+  .row h3 { font-size:20px; margin-bottom:6px; }
+  .meta { text-align:right; white-space:nowrap; display:flex; flex-direction:column; }
+  .meta b { color:var(--accent); font-size:20px; }
+  .steps { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; counter-reset:s; }
+  .steps li { counter-increment:s; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; font-weight:500; }
+  .steps li::before { content:'0' counter(s); display:block; font-family:Unbounded; color:var(--accent); margin-bottom:8px; }
+  .note { margin-top:32px; }
+  @media (max-width:600px) { .row { flex-direction:column; } .meta { text-align:left; } }
+</style>

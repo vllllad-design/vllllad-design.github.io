@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+const works = [
+  {
+    href: '/works/zerno/',
+    title: 'Кофейня «Зерно»',
+    type: 'Лендинг · концепт',
+    text: 'Тёплый лендинг для кофейни с собственной обжаркой: меню с вкладками, галерея, отзывы, бронирование.',
+    img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80',
+  },
+];
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <p class="tag">Веб-дизайнер · фриланс</p>
+      <h1>Делаю сайты, которые <em>приводят клиентов</em></h1>
+      <p class="muted lead">Лендинги и многостраничные сайты для малого бизнеса под ключ: от структуры и дизайна до запуска на вашем домене.</p>
+      <a class="btn" href="/contacts/">Обсудить проект</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Работы</h2>
+      <div class="grid">
+        {works.map((w) => (
+          <a class="work" href={w.href} target="_blank">
+            <div class="img" style={`background-image:url(${w.img})`}></div>
+            <div class="body">
+              <small>{w.type}</small>
+              <h3>{w.title}</h3>
+              <p class="muted">{w.text}</p>
+            </div>
+          </a>
+        ))}
+        <div class="work soon"><div class="body"><small>Скоро</small><h3>Новый проект</h3><p class="muted">В работе</p></div></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding:110px 0 60px; }
+  .tag { color:var(--accent); font-weight:600; letter-spacing:.1em; text-transform:uppercase; font-size:13px; margin-bottom:20px; }
+  h1 { font-size:clamp(36px,6vw,68px); max-width:850px; margin-bottom:24px; }
+  h1 em { font-style:normal; color:var(--accent); }
+  .lead { font-size:18px; max-width:560px; margin-bottom:34px; }
+  h2 { font-size:32px; margin-bottom:32px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:24px; }
+  .work { background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; transition:transform .25s,border-color .25s; }
+  .work:hover { transform:translateY(-4px); border-color:var(--accent); }
+  .img { aspect-ratio:16/10; background-size:cover; background-position:center; }
+  .body { padding:24px; }
+  .body small { color:var(--accent); font-weight:600; }
+  .body h3 { font-size:20px; margin:8px 0; }
+  .soon { display:flex; align-items:center; border-style:dashed; min-height:200px; }
+</style>
