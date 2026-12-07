@@ -9,7 +9,7 @@ export const site = {
 
 export const nav = [
   { href: '/', label: 'Главная' },
-  { href: '/cases/zerno/', label: 'Кейсы' },
+  { href: '/#index', label: 'Кейсы' },
   { href: '/services/', label: 'Услуги' },
   { href: '/about/', label: 'Обо мне' },
   { href: '/contacts/', label: 'Контакты' },
@@ -19,7 +19,7 @@ export const nav = [
 export const works = [
   {
     n: '002',
-    case: 'https://vllllad-design.github.io/vito/',
+    case: '/cases/vito/',
     title: 'Траттория Vito',
     type: 'Сайт ресторана',
     field: 'Ресторан',
