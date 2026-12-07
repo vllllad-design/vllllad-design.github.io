@@ -67,6 +67,8 @@ const tg = `https://t.me/${site.telegram}`;
   if (q.get('type')) {
     const sel = form.elements.type;
     [...sel.options].forEach((o) => { if (o.text === q.get('type')) sel.value = o.text; });
+    const s = Number(q.get('sum'));
+    form.elements.budget.selectedIndex = s <= 15000 ? 0 : s <= 30000 ? 1 : s <= 60000 ? 2 : 3;
     const parts = [`Посчитал в калькуляторе: ~${Number(q.get('sum')).toLocaleString('ru-RU')} ₽`];
     if (q.get('pages')) parts.push(`страниц: ${q.get('pages')}`);
     if (q.get('extra')) parts.push(`дополнительно: ${q.get('extra')}`);
