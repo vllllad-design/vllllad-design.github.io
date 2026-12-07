@@ -1,4 +1,4 @@
----
+﻿---
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
@@ -199,9 +199,9 @@ const rub = (n) => n.toLocaleString('ru-RU');
   .receipt .mono { font-size:12.5px; }
   .r-head { text-align:center; display:flex; flex-direction:column; gap:2px; }
   .r-head b { font-size:16px; letter-spacing:.1em; }
-  .r-sep { overflow:hidden; white-space:nowrap; color:#999; margin:12px 0; }
+  .r-sep { font-size:0 !important; height:0; border-top:2px dashed #c4c4c4; margin:14px 0; }
   .r-lines { list-style:none; display:flex; flex-direction:column; gap:6px; min-height:60px; }
-  .r-lines li, .r-row, .r-total { display:flex; justify-content:space-between; gap:12px; }
+  .r-lines :global(li), .r-row, .r-total { display:flex; justify-content:space-between; gap:12px; }
   .r-total { font-size:18px !important; margin-bottom:6px; }
   .r-total b { color:var(--blue); }
   .r-row { color:#555; }
