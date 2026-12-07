@@ -18,6 +18,15 @@ export const nav = [
 // Добавить работу: новая запись в начало списка.
 export const works = [
   {
+    n: '002',
+    case: 'https://vllllad-design.github.io/vito/',
+    title: 'Траттория Vito',
+    type: 'Сайт ресторана',
+    field: 'Ресторан',
+    year: '2026',
+    img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80',
+  },
+  {
     n: '001',
     case: '/cases/zerno/',
     title: 'Кофейня «Зерно»',
