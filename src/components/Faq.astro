@@ -1,0 +1,23 @@
+---
+import { faq } from '../data/site.js';
+---
+<div class="faq">
+  {faq.map(([q, a], i) => (
+    <details class="reveal" open={i === 0}>
+      <summary>{q}<span class="pm" aria-hidden="true"></span></summary>
+      <p>{a}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq { max-width:820px; }
+  details { border-bottom:1px solid var(--line); }
+  summary { list-style:none; cursor:pointer; padding:24px 0; font-weight:600; font-size:18px; display:flex; justify-content:space-between; gap:20px; align-items:center; }
+  summary::-webkit-details-marker { display:none; }
+  .pm { position:relative; width:16px; height:16px; flex:none; }
+  .pm::before, .pm::after { content:''; position:absolute; left:0; right:0; top:7px; height:2px; background:var(--accent); transition:transform .3s; }
+  .pm::after { transform:rotate(90deg); }
+  details[open] .pm::after { transform:rotate(0); }
+  details p { color:var(--muted); padding:0 40px 24px 0; }
+</style>
