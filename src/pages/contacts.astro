@@ -1,4 +1,4 @@
----
+﻿---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 const tg = `https://t.me/${site.telegram}`;
@@ -113,7 +113,7 @@ const tg = `https://t.me/${site.telegram}`;
   .letter-sec { padding:30px 0 100px; }
   .letter { background:#f6f5f0; border:1px solid var(--ink); padding:clamp(28px,5vw,64px); font-size:clamp(24px,3.2vw,44px); font-weight:500; letter-spacing:-.03em; line-height:1.55; box-shadow:10px 10px 0 var(--ink); }
   .letter p { margin-bottom:.5em; }
-  .blank { display:inline-block; position:relative; }
+  .blank { display:inline-block; position:relative; max-width:100%; }
   .blank input, .blank select, .free textarea { font:inherit; color:var(--blue); background:transparent; border:0; border-bottom:2px dashed var(--ink); padding:0 4px; letter-spacing:inherit; transition:border-color .2s, background .2s; }
   .blank input::placeholder, .free textarea::placeholder { color:color-mix(in srgb, var(--soft) 55%, transparent); font-family:var(--serif); font-style:italic; }
   .blank input:focus, .blank select:focus, .free textarea:focus { outline:none; border-bottom-style:solid; border-color:var(--blue); background:rgba(38,38,255,.05); }
@@ -128,5 +128,5 @@ const tg = `https://t.me/${site.telegram}`;
   .tg .arr { transition:transform .4s cubic-bezier(.5,1.6,.5,1); }
   .tg:hover .arr { transform:translate(.1em, -.1em); }
   .after { display:flex; gap:32px; flex-wrap:wrap; }
-  @media (max-width:600px) { .letter { box-shadow:6px 6px 0 var(--ink); } }
+  @media (max-width:600px) { .letter { box-shadow:6px 6px 0 var(--ink); font-size:22px; padding:24px 20px; } .blank select { width:100%; } }
 </style>
