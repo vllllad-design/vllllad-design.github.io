@@ -1,23 +1,19 @@
 ---
 import { faq } from '../data/site.js';
 ---
-<div class="faq">
+<dl class="faq">
   {faq.map(([q, a], i) => (
-    <details class="reveal" open={i === 0}>
-      <summary>{q}<span class="pm" aria-hidden="true"></span></summary>
-      <p>{a}</p>
-    </details>
+    <div class="qa rv">
+      <dt><span class="mono soft">Q{String(i + 1).padStart(2, '0')}</span>{q}</dt>
+      <dd>{a}</dd>
+    </div>
   ))}
-</div>
+</dl>
 
 <style>
-  .faq { max-width:820px; }
-  details { border-bottom:1px solid var(--line); }
-  summary { list-style:none; cursor:pointer; padding:24px 0; font-weight:600; font-size:18px; display:flex; justify-content:space-between; gap:20px; align-items:center; }
-  summary::-webkit-details-marker { display:none; }
-  .pm { position:relative; width:16px; height:16px; flex:none; }
-  .pm::before, .pm::after { content:''; position:absolute; left:0; right:0; top:7px; height:2px; background:var(--accent); transition:transform .3s; }
-  .pm::after { transform:rotate(90deg); }
-  details[open] .pm::after { transform:rotate(0); }
-  details p { color:var(--muted); padding:0 40px 24px 0; }
+  .faq { display:grid; grid-template-columns:1fr 1fr; gap:0 32px; }
+  .qa { padding:28px 0; border-top:1px solid var(--rule); }
+  dt { font-weight:700; font-size:20px; letter-spacing:-.02em; margin-bottom:10px; display:flex; gap:14px; align-items:baseline; }
+  dd { color:var(--soft); padding-left:44px; max-width:520px; }
+  @media (max-width:900px) { .faq { grid-template-columns:1fr; } dd { padding-left:0; } }
 </style>

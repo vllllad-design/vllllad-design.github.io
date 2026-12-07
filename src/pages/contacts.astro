@@ -3,121 +3,130 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 const tg = `https://t.me/${site.telegram}`;
 ---
-<Base title={`Контакты — ${site.name}, веб-дизайн`} description="Расскажите о проекте: заполните короткий бриф или напишите в Telegram.">
-  <section>
-    <div class="wrap grid">
-      <div class="left reveal">
-        <span class="eyebrow">Контакты</span>
-        <h1>Давайте сделаем ваш сайт</h1>
-        <p class="muted lead">Заполните короткий бриф — он соберётся в сообщение, и вы отправите его мне в Telegram. Отвечаю в течение дня.</p>
+<Base title={`Контакты — ${site.name}`} description="Напишите мне: заполните пропуски в письме, и оно уйдёт в Telegram.">
+  <section class="head">
+    <div class="wrap">
+      <p class="cap rv">Контакты / бриф</p>
+      <p class="intro rv">Не люблю длинные анкеты. Просто <span class="serif blue">заполните пропуски</span> — письмо соберётся само и уйдёт мне в Telegram.</p>
+    </div>
+  </section>
 
-        <a class="tg card" href={tg} target="_blank" rel="noopener">
-          <span class="tg-ic">✈</span>
-          <span><b>Telegram</b><span class="muted">@{site.telegram}</span></span>
-          <span class="arr">↗</span>
-        </a>
-        <a class="tg card" href={`https://github.com/${site.github}`} target="_blank" rel="noopener">
-          <span class="tg-ic">⌘</span>
-          <span><b>GitHub</b><span class="muted">{site.github}</span></span>
-          <span class="arr">↗</span>
-        </a>
-
-        <ul class="next muted">
-          <li><b>1.</b> Вы отправляете бриф</li>
-          <li><b>2.</b> Я задаю пару уточняющих вопросов</li>
-          <li><b>3.</b> Присылаю решение, смету и сроки</li>
-        </ul>
-      </div>
-
-      <form class="brief card reveal" id="brief">
-        <h2>Бриф на сайт</h2>
-        <label>Как к вам обращаться *<input name="name" required placeholder="Имя" /></label>
-        <label>Чем занимается ваш бизнес *<input name="biz" required placeholder="Например: кофейня, салон, психолог" /></label>
-        <label>Что нужно
-          <select name="type">
-            <option>Лендинг</option>
-            <option>Многостраничный сайт</option>
-            <option>Дизайн в Figma</option>
-            <option>Пока не знаю, нужна консультация</option>
-          </select>
-        </label>
-        <label>Бюджет
-          <select name="budget">
+  <section class="letter-sec">
+    <div class="wrap">
+      <form class="letter rv" id="letter" autocomplete="on">
+        <p>
+          Здравствуйте, Влад! Меня зовут
+          <span class="blank"><input name="name" required placeholder="имя" size="6" autocomplete="given-name" /></span>,
+          у меня
+          <span class="blank"><input name="biz" required placeholder="кофейня / салон / студия" size="20" /></span>.
+        </p>
+        <p>
+          Мне нужен
+          <span class="blank sel"><select name="type">
+            <option>лендинг</option>
+            <option>многостраничный сайт</option>
+            <option>дизайн в Figma</option>
+            <option>совет — пока не знаю, что нужно</option>
+          </select></span>,
+          бюджет примерно
+          <span class="blank sel"><select name="budget">
             <option>до 15 000 ₽</option>
-            <option>15 000 – 30 000 ₽</option>
-            <option>30 000 – 60 000 ₽</option>
-            <option>больше 60 000 ₽</option>
+            <option>15–30 тыс. ₽</option>
+            <option>30–60 тыс. ₽</option>
+            <option>больше 60 тыс. ₽</option>
             <option>обсудим</option>
-          </select>
-        </label>
-        <label>Задача и пожелания<textarea name="msg" rows="4" placeholder="Цель сайта, сроки, примеры сайтов, которые нравятся"></textarea></label>
-        <button class="btn" type="submit">Отправить в Telegram →</button>
-        <p class="hint muted" id="hint">Текст брифа скопируется — вставьте его в чат, который откроется.</p>
+          </select></span>,
+          а хорошо бы успеть
+          <span class="blank sel"><select name="when">
+            <option>за неделю</option>
+            <option>за две-три недели</option>
+            <option>к конкретной дате</option>
+            <option>не горит</option>
+          </select></span>.
+        </p>
+        <p class="free">
+          Ещё важно:
+          <textarea name="msg" rows="3" placeholder="что за сайт, какие нравятся, что точно не нужно…"></textarea>
+        </p>
+        <div class="sign">
+          <button class="btn" type="submit">Отправить в Telegram <span class="arr">→</span></button>
+          <p class="mono soft" id="hint">Текст скопируется — останется вставить его в чат (Ctrl+V)</p>
+        </div>
       </form>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap direct">
+      <p class="cap">Или напрямую</p>
+      <a class="tg rv" href={tg} target="_blank" rel="noopener"><span>@{site.telegram}</span><span class="arr">↗</span></a>
+      <div class="mono soft rv after">
+        <span>Telegram — быстрее всего</span>
+        <span>Отвечаю с 9 до 22 по МСК</span>
+        <span><a class="lnk" href={`https://github.com/${site.github}`} target="_blank" rel="noopener">GitHub ↗</a></span>
+      </div>
     </div>
   </section>
 </Base>
 
 <script define:vars={{ tg }}>
-  const form = document.getElementById('brief');
+  const form = document.getElementById('letter');
   const hint = document.getElementById('hint');
+  const fit = (el) => { el.size = Math.max(el.placeholder.length * 0.9, el.value.length + 1, 4); };
+  form.querySelectorAll('input').forEach((i) => { fit(i); i.addEventListener('input', () => fit(i)); });
 
-  // Подставляем данные из калькулятора на странице услуг
+  // Данные из «чека» на странице услуг
   const q = new URLSearchParams(location.search);
   if (q.get('type')) {
-    const sel = form.elements.type;
-    [...sel.options].forEach((o) => { if (o.text === q.get('type')) sel.value = o.text; });
+    const t = q.get('type').toLowerCase();
+    [...form.elements.type.options].forEach((o, i) => { if (t.startsWith(o.text.slice(0, 6))) form.elements.type.selectedIndex = i; });
     const s = Number(q.get('sum'));
     form.elements.budget.selectedIndex = s <= 15000 ? 0 : s <= 30000 ? 1 : s <= 60000 ? 2 : 3;
-    const parts = [`Посчитал в калькуляторе: ~${Number(q.get('sum')).toLocaleString('ru-RU')} ₽`];
-    if (q.get('pages')) parts.push(`страниц: ${q.get('pages')}`);
-    if (q.get('extra')) parts.push(`дополнительно: ${q.get('extra')}`);
-    form.elements.msg.value = parts.join('; ') + '.\n';
+    const parts = [`собрал чек на ~${s.toLocaleString('ru-RU')} ₽`];
+    if (q.get('pages')) parts.push(`${q.get('pages')} стр.`);
+    if (q.get('extra')) parts.push(q.get('extra').toLowerCase());
+    form.elements.msg.value = parts.join(', ') + '. ';
   }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = form.elements;
-    const text = [
-      'Здравствуйте! Хочу обсудить сайт.',
-      `Имя: ${f.name.value}`,
-      `Бизнес: ${f.biz.value}`,
-      `Что нужно: ${f.type.value}`,
-      `Бюджет: ${f.budget.value}`,
-      f.msg.value.trim() && `Задача: ${f.msg.value.trim()}`,
-    ].filter(Boolean).join('\n');
+    const text = `Здравствуйте, Влад! Меня зовут ${f.name.value}, у меня ${f.biz.value}.\n` +
+      `Мне нужен ${f.type.value}, бюджет примерно ${f.budget.value}, хорошо бы успеть ${f.when.value}.` +
+      (f.msg.value.trim() ? `\nЕщё важно: ${f.msg.value.trim()}` : '');
     try {
       await navigator.clipboard.writeText(text);
-      hint.textContent = '✓ Бриф скопирован. Вставьте его в открывшийся чат (Ctrl+V).';
+      hint.textContent = '✓ Письмо скопировано — вставьте его в открывшийся чат';
       hint.classList.add('ok');
     } catch {
-      hint.textContent = 'Не удалось скопировать автоматически — скопируйте текст из полей вручную.';
+      hint.textContent = 'Не получилось скопировать — перепишите текст в чат вручную';
     }
     window.open(tg, '_blank', 'noopener');
   });
 </script>
 
 <style>
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
-  h1 { font-size:clamp(34px,5vw,56px); margin-bottom:18px; }
-  .lead { font-size:18px; margin-bottom:36px; max-width:480px; }
-  .tg { display:flex; align-items:center; gap:16px; padding:20px 22px; margin-bottom:12px; transition:border-color .3s; }
-  .tg:hover { border-color:var(--accent); }
-  .tg > span:nth-child(2) { flex:1; display:flex; flex-direction:column; }
-  .tg-ic { width:46px; height:46px; border-radius:14px; background:var(--accent); color:#111; display:grid; place-items:center; font-size:20px; }
-  .arr { color:var(--muted); font-size:20px; }
-  .next { list-style:none; margin-top:36px; }
-  .next li { padding:10px 0; border-top:1px solid var(--line); }
-  .next b { color:var(--accent); margin-right:8px; }
+  .head { padding:72px 0 20px; }
+  .intro { font-size:clamp(22px,2.4vw,30px); max-width:780px; margin-top:18px; letter-spacing:-.02em; line-height:1.3; }
+  .intro .serif { font-size:1.15em; }
 
-  .brief { padding:36px; display:flex; flex-direction:column; gap:18px; }
-  .brief h2 { font-size:24px; margin-bottom:4px; }
-  label { display:flex; flex-direction:column; gap:8px; font-size:14px; font-weight:500; }
-  input, select, textarea { font:inherit; font-size:16px; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:13px 15px; transition:border-color .2s; }
-  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent); }
-  textarea { resize:vertical; }
-  .brief .btn { justify-content:center; margin-top:6px; }
-  .hint { font-size:13px; text-align:center; }
-  .hint.ok { color:var(--accent); }
-  @media (max-width:860px) { .grid { grid-template-columns:1fr; gap:40px; } .brief { padding:26px; } }
+  .letter-sec { padding:30px 0 100px; }
+  .letter { background:#f6f5f0; border:1px solid var(--ink); padding:clamp(28px,5vw,64px); font-size:clamp(24px,3.2vw,44px); font-weight:500; letter-spacing:-.03em; line-height:1.55; box-shadow:10px 10px 0 var(--ink); }
+  .letter p { margin-bottom:.5em; }
+  .blank { display:inline-block; position:relative; }
+  .blank input, .blank select, .free textarea { font:inherit; color:var(--blue); background:transparent; border:0; border-bottom:2px dashed var(--ink); padding:0 4px; letter-spacing:inherit; transition:border-color .2s, background .2s; }
+  .blank input::placeholder, .free textarea::placeholder { color:color-mix(in srgb, var(--soft) 55%, transparent); font-family:var(--serif); font-style:italic; }
+  .blank input:focus, .blank select:focus, .free textarea:focus { outline:none; border-bottom-style:solid; border-color:var(--blue); background:rgba(38,38,255,.05); }
+  .blank select { cursor:pointer; appearance:none; padding-right:.9em; background:linear-gradient(45deg, transparent 50%, var(--blue) 50%) right .15em top 55% / .35em .35em no-repeat; max-width:100%; }
+  .free textarea { display:block; width:100%; resize:vertical; margin-top:.2em; font-size:.6em; line-height:1.5; border:2px dashed var(--ink); padding:.6em .8em; }
+  .sign { display:flex; align-items:center; gap:24px; flex-wrap:wrap; margin-top:1em; font-size:16px; letter-spacing:0; }
+  #hint.ok { color:var(--blue); }
+
+  .direct { display:flex; flex-direction:column; gap:20px; }
+  .tg { display:flex; justify-content:space-between; align-items:baseline; font-weight:900; letter-spacing:-.05em; font-size:clamp(40px,9vw,130px); line-height:1; border-bottom:2px solid var(--ink); padding-bottom:14px; transition:color .3s; }
+  .tg:hover { color:var(--blue); }
+  .tg .arr { transition:transform .4s cubic-bezier(.5,1.6,.5,1); }
+  .tg:hover .arr { transform:translate(.1em, -.1em); }
+  .after { display:flex; gap:32px; flex-wrap:wrap; }
+  @media (max-width:600px) { .letter { box-shadow:6px 6px 0 var(--ink); } }
 </style>

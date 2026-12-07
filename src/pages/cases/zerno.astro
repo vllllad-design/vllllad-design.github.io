@@ -2,12 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
 
-const info = [
-  ['Тип', 'Лендинг'],
-  ['Сфера', 'Кофейня'],
-  ['Срок', '5 дней'],
-  ['Статус', 'Концепт'],
-];
+const info = [['Тип', 'Лендинг'], ['Сфера', 'Кофейня'], ['Срок', '5 дней'], ['Год', '2026']];
 const palette = [
   ['#f6f1ea', 'Сливки', '#2a1d16'],
   ['#2a1d16', 'Эспрессо', '#f6f1ea'],
@@ -15,138 +10,139 @@ const palette = [
   ['#fffaf4', 'Молоко', '#2a1d16'],
 ];
 const decisions = [
-  ['Первый экран отвечает на «почему сюда»', 'Заголовок про эмоцию утреннего кофе, подзаголовок про своё зерно, рейтинг гостей как доказательство. Две кнопки: меню для тех, кто выбирает, и маршрут для тех, кто уже решил.'],
-  ['Меню с вкладками вместо PDF', 'Гость видит цены сразу, без скачивания файла. Вкладки «Кофе / Не кофе / Еда» делят меню на короткие списки, которые удобно смотреть с телефона.'],
-  ['Тёплая палитра и шрифт с засечками', 'Fraunces передаёт уют и ремесленный характер, Inter оставляет текст читаемым. Цвета взяты из самого продукта: сливки, эспрессо, обжарка.'],
-  ['Бронирование второго этажа', 'Отдельный сценарий для тех, кто приходит работать или на встречи. Это дополнительная выручка в будние дни, когда зал пустует.'],
+  ['Первый экран отвечает на «почему сюда»', 'Заголовок про утренний кофе, подзаголовок про своё зерно, рейтинг гостей как доказательство. Две кнопки: меню — для тех, кто выбирает; маршрут — для тех, кто уже решил.'],
+  ['Меню на сайте, а не PDF', 'Цены видны сразу, без скачивания. Вкладки «Кофе / Не кофе / Еда» режут меню на короткие списки — их удобно смотреть с телефона в очереди.'],
+  ['Цвета взяты из чашки', 'Сливки, эспрессо, обжарка. Заголовки — Fraunces с засечками: тепло и немного ремесла. Текст — Inter, чтобы читалось легко.'],
+  ['Отдельный сценарий для второго этажа', 'Тихий зал для работы и встреч — это выручка в будни, когда зал пустует. Поэтому бронирование вынесено в отдельный блок.'],
 ];
 ---
-<Base title="Кейс: лендинг кофейни «Зерно» — vllllad.design" description="Как я спроектировал лендинг для кофейни с собственной обжаркой: задача, решения, дизайн-система.">
+<Base title="Кейс: кофейня «Зерно» — vllllad" description="Как я проектировал лендинг для кофейни с собственной обжаркой: задача, решения, цвета и шрифты.">
   <section class="head">
     <div class="wrap">
-      <a class="back muted" href="/#works">← Все работы</a>
-      <span class="eyebrow">Кейс · Лендинг</span>
-      <h1>Кофейня «Зерно»</h1>
-      <p class="lead muted">Лендинг для небольшой кофейни с собственной обжаркой. Цель — чтобы гости, нашедшие кофейню на картах, захотели прийти и забронировали стол.</p>
-      <div class="info">
-        {info.map(([k, v]) => <div><span class="muted">{k}</span><b>{v}</b></div>)}
+      <a class="back mono" href="/#index">← индекс работ</a>
+      <div class="title">
+        <span class="mono soft num">001</span>
+        <h1 class="rv">Кофейня <span class="serif">«Зерно»</span></h1>
+        <span class="stamp" aria-label="Концепт-проект">концепт</span>
       </div>
-      <div class="actions">
-        <a class="btn" href="/works/zerno/" target="_blank">Открыть сайт ↗</a>
-      </div>
+      <dl class="info mono">
+        {info.map(([k, v]) => <div><dt class="soft">{k}</dt><dd>{v}</dd></div>)}
+      </dl>
     </div>
   </section>
 
   <div class="wrap">
-    <a class="shot reveal" href="/works/zerno/" target="_blank">
-      <div class="browser"><i></i><i></i><i></i><span>zerno.coffee</span></div>
+    <a class="shot rv" href="/works/zerno/" target="_blank" rel="noopener">
       <iframe src="/works/zerno/" title="Лендинг «Зерно»" loading="lazy" tabindex="-1"></iframe>
+      <span class="open btn">Открыть сайт целиком <span class="arr">↗</span></span>
     </a>
   </div>
 
-  <section>
-    <div class="wrap two">
-      <div class="reveal">
-        <span class="eyebrow">Задача</span>
-        <h2 class="h2">Что нужно было решить</h2>
-      </div>
-      <div class="reveal text">
-        <p>Кофейня живёт на постоянных гостях, но новые люди находят её в основном через карты и соцсети. Им нужно быстро понять три вещи: чем это место отличается, сколько стоит и как туда попасть.</p>
-        <p>Отдельно хотелось продвигать второй этаж: тихий зал для работы и встреч, о котором мало кто знает.</p>
+  <section class="sec">
+    <div class="wrap text-grid">
+      <p class="cap">Задача</p>
+      <div class="rv">
+        <p class="big">Новые гости находят кофейню на картах. За десять секунд им нужно понять три вещи: <span class="serif blue">чем это место особенное, сколько стоит и как дойти.</span></p>
+        <p class="soft">А ещё у кофейни есть тихий второй этаж для работы и встреч, о котором почти никто не знает.</p>
       </div>
     </div>
   </section>
 
-  <section class="alt">
+  <section class="sec">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Решение</span>
-        <h2 class="h2">Ключевые решения</h2>
+      <div class="sec-top">
+        <p class="cap">Решения</p>
+        <h2 class="rv">Четыре <span class="serif">решения</span></h2>
       </div>
-      <div class="dec">
+      <ol class="dec">
         {decisions.map(([t, d], i) => (
-          <div class="card reveal"><span class="n">0{i + 1}</span><h3>{t}</h3><p class="muted">{d}</p></div>
+          <li class="rv"><span class="mono blue">0{i + 1}</span><h3>{t}</h3><p class="soft">{d}</p></li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
-  <section>
+  <section class="sec">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Дизайн-система</span>
-        <h2 class="h2">Цвета и шрифты</h2>
+      <div class="sec-top">
+        <p class="cap">Стиль</p>
+        <h2 class="rv">Цвет <span class="serif">из чашки</span></h2>
       </div>
-      <div class="pal reveal">
-        {palette.map(([c, n, fg]) => (
-          <div style={`background:${c};color:${fg}`}><b>{n}</b><span>{c}</span></div>
+      <div class="chips">
+        {palette.map(([c, n, fg], i) => (
+          <div class="chip rv" style={`--c:${c};--fg:${fg};--r:${[-3, 2, -1.5, 3][i]}deg`}>
+            <div class="sw"><span>{n}</span></div>
+            <p class="mono">{c.toUpperCase()}</p>
+          </div>
         ))}
       </div>
-      <div class="fonts reveal">
-        <div class="card"><span class="muted">Заголовки</span><p class="fr">Fraunces</p><p class="muted">Аа Бб Вв 0123</p></div>
-        <div class="card"><span class="muted">Текст</span><p class="in">Inter</p><p class="muted">Аа Бб Вв 0123</p></div>
+      <div class="type rv">
+        <div><p class="cap">Заголовки — Fraunces</p><p class="fr">Кофе, ради которого стоит проснуться</p></div>
+        <div><p class="cap">Текст — Inter</p><p class="in">Свежая обжарка каждую неделю, авторские напитки и выпечка из нашей пекарни.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="alt">
-    <div class="wrap two">
-      <div class="reveal">
-        <span class="eyebrow">Итог</span>
-        <h2 class="h2">Что получилось</h2>
-      </div>
-      <ul class="res reveal">
-        <li>Лендинг из 6 блоков, который отвечает на главные вопросы гостя за один экран прокрутки.</li>
-        <li>Меню на сайте вместо PDF — удобно смотреть с телефона.</li>
-        <li>Отдельный сценарий бронирования для второго этажа.</li>
-        <li>Адаптив под телефоны, планшеты и компьютеры, плавные анимации появления блоков.</li>
+  <section class="sec">
+    <div class="wrap text-grid">
+      <p class="cap">Что вышло</p>
+      <ul class="res">
+        <li class="rv">Шесть блоков отвечают на вопросы гостя в том порядке, в каком он их задаёт.</li>
+        <li class="rv">Меню прямо на сайте — удобно смотреть с телефона.</li>
+        <li class="rv">Отдельный путь к бронированию второго этажа.</li>
+        <li class="rv">Адаптив от 375 px, мягкие анимации появления.</li>
       </ul>
     </div>
   </section>
 
-  <Cta title="Нужен похожий сайт?" />
+  <Cta line1="Нужен похожий?" line2="Сделаем ваш" />
 </Base>
 
 <style>
-  .head { padding:60px 0 50px; }
-  .back { display:block; width:fit-content; margin-bottom:34px; font-size:15px; }
-  .back:hover { color:var(--ink); }
-  h1 { font-size:clamp(38px,6vw,72px); margin-bottom:22px; }
-  .lead { font-size:18px; max-width:680px; }
-  .info { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin:44px 0 36px; padding:28px 0; border-block:1px solid var(--line); }
-  .info span { display:block; font-size:13px; margin-bottom:4px; }
-  .info b { font-size:17px; }
+  .head { padding:40px 0 48px; }
+  .back { display:block; width:fit-content; margin-bottom:56px; }
+  .back:hover { color:var(--blue); }
+  .title { position:relative; }
+  .num { display:block; margin-bottom:8px; }
+  h1 { font-weight:900; letter-spacing:-.06em; line-height:.88; font-size:clamp(60px,12vw,180px); }
+  h1 .serif { font-weight:500; letter-spacing:-.03em; color:var(--blue); }
+  .stamp { position:absolute; right:4%; top:10px; font-family:var(--mono); text-transform:uppercase; letter-spacing:.15em; font-size:clamp(14px,1.6vw,20px); color:#d9302c; border:3px solid #d9302c; padding:8px 16px; transform:rotate(-12deg); opacity:.85; mix-blend-mode:multiply; }
+  .info { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; margin-top:56px; border-top:1px solid var(--ink); padding-top:14px; }
+  .info dd { font-size:15px; color:var(--ink); }
 
-  .shot { display:block; border-radius:var(--r); overflow:hidden; border:1px solid var(--line); background:var(--card); transition:border-color .3s; }
-  .shot:hover { border-color:var(--accent); }
-  .browser { display:flex; align-items:center; gap:7px; padding:12px 16px; border-bottom:1px solid var(--line); }
-  .browser i { width:11px; height:11px; border-radius:50%; background:var(--line); }
-  .browser span { margin-left:14px; font-size:13px; color:var(--muted); }
-  .shot iframe { width:100%; height:620px; border:0; display:block; pointer-events:none; background:#f6f1ea; }
+  .shot { display:block; position:relative; border:1px solid var(--ink); background:#f6f1ea; overflow:hidden; }
+  .shot iframe { display:block; width:100%; height:min(78vh,720px); border:0; pointer-events:none; }
+  .open { position:absolute; left:24px; bottom:24px; }
 
-  .two { display:grid; grid-template-columns:1fr 1.5fr; gap:48px; }
-  .text p { font-size:18px; color:var(--muted); margin-bottom:18px; }
-  .alt { background:var(--bg2); border-block:1px solid var(--line); }
-  .dec { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-  .dec .card { padding:32px; }
-  .n { font-family:Unbounded; color:var(--accent); font-size:14px; }
-  .dec h3 { font-size:20px; margin:12px 0 10px; }
+  .text-grid { display:grid; grid-template-columns:1fr 3fr; gap:32px; }
+  .big { font-size:clamp(26px,3.2vw,44px); font-weight:500; letter-spacing:-.03em; line-height:1.2; margin-bottom:24px; }
+  .big .serif { font-size:1.08em; }
+  .text-grid .soft { font-size:19px; max-width:620px; }
 
-  .pal { display:grid; grid-template-columns:repeat(4,1fr); border-radius:var(--r); overflow:hidden; margin-bottom:20px; }
-  .pal div { padding:80px 22px 22px; display:flex; flex-direction:column; }
-  .pal span { font-size:14px; opacity:.7; }
-  .fonts { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-  .fonts .card { padding:30px; }
-  .fonts span { font-size:13px; }
-  .fr { font-family:Georgia,serif; font-size:44px; font-weight:700; margin:8px 0; }
-  .in { font-family:Inter,sans-serif; font-size:44px; font-weight:600; margin:8px 0; }
+  .dec { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:0 32px; }
+  .dec li { padding:30px 0; border-top:1px solid var(--rule); }
+  .dec h3 { font-size:clamp(22px,2.4vw,30px); letter-spacing:-.03em; line-height:1.1; margin:10px 0 12px; max-width:480px; }
+  .dec p { max-width:520px; }
+
+  .chips { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; margin-bottom:72px; }
+  .chip { background:#fff; padding:12px 12px 16px; box-shadow:0 14px 30px -14px rgba(0,0,0,.3); transform:rotate(var(--r)); transition:transform .4s cubic-bezier(.5,1.6,.5,1); }
+  .chip:hover { transform:rotate(0) translateY(-8px); }
+  .sw { background:var(--c); color:var(--fg); aspect-ratio:1; display:flex; align-items:flex-end; padding:14px; font-weight:700; border:1px solid rgba(0,0,0,.06); }
+  .chip p { margin-top:10px; }
+  .type { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .type > div { border-top:1px solid var(--ink); padding-top:14px; }
+  .fr { font-family:Georgia, 'Times New Roman', serif; font-weight:700; font-size:clamp(30px,3.6vw,52px); line-height:1.05; letter-spacing:-.02em; margin-top:14px; color:#2a1d16; }
+  .in { font-family:Inter, var(--sans); font-size:20px; margin-top:14px; max-width:440px; }
+
   .res { list-style:none; }
-  .res li { padding:18px 0 18px 36px; border-bottom:1px solid var(--line); position:relative; font-size:17px; }
-  .res li::before { content:'✓'; position:absolute; left:0; color:var(--accent); font-weight:700; }
+  .res li { font-size:clamp(20px,2.2vw,28px); letter-spacing:-.02em; padding:18px 0 18px 48px; border-top:1px solid var(--rule); position:relative; }
+  .res li::before { content:'✓'; position:absolute; left:0; color:var(--blue); font-weight:900; }
 
-  @media (max-width:860px) {
-    .two, .dec, .fonts { grid-template-columns:1fr; gap:24px; }
-    .info, .pal { grid-template-columns:1fr 1fr; }
-    .shot iframe { height:460px; }
+  @media (max-width:900px) {
+    .info { grid-template-columns:1fr 1fr; gap:14px; }
+    .stamp { top:-36px; right:0; }
+    .shot iframe { height:520px; }
+    .text-grid, .dec, .type { grid-template-columns:1fr; gap:14px; }
+    .chips { grid-template-columns:1fr 1fr; gap:20px; }
   }
 </style>

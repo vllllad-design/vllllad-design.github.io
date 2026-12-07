@@ -1,20 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Страница не найдена — vllllad.design">
-  <section>
-    <div class="wrap nf">
-      <div class="code">404</div>
-      <h1>Такой страницы нет</h1>
-      <p class="muted">Возможно, ссылка устарела. Зато есть много интересного на главной.</p>
-      <a class="btn" href="/">На главную</a>
+<Base title="404 — страница ушла за кофе">
+  <section class="nf">
+    <div class="wrap">
+      <p class="cap">Ошибка 404</p>
+      <h1>Страница <span class="serif blue">ушла за кофе</span><span class="cup">☕</span></h1>
+      <p class="soft">Скорее всего, в «Зерно». Пока её нет, можно вернуться на главную.</p>
+      <div class="acts">
+        <a class="btn" href="/">На главную <span class="arr">→</span></a>
+        <a class="lnk mono" href="/works/zerno/">или тоже в «Зерно» ↗</a>
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .nf { text-align:center; padding:60px 24px; }
-  .code { font-family:Unbounded; font-weight:700; font-size:clamp(100px,20vw,200px); line-height:1; color:transparent; -webkit-text-stroke:2px var(--accent); }
-  h1 { font-size:32px; margin:20px 0 12px; }
-  p { margin-bottom:30px; }
+  .nf { padding:100px 0 140px; }
+  h1 { font-weight:900; letter-spacing:-.055em; line-height:.9; font-size:clamp(52px,9vw,130px); margin:18px 0 28px; max-width:1000px; }
+  h1 .serif { font-weight:500; letter-spacing:-.03em; }
+  .cup { display:inline-block; font-size:.6em; margin-left:.15em; animation:steam 3s ease-in-out infinite; }
+  @keyframes steam { 50% { transform:translateY(-.08em) rotate(-6deg); } }
+  p.soft { font-size:19px; margin-bottom:36px; }
+  .acts { display:flex; align-items:center; gap:28px; flex-wrap:wrap; }
 </style>
